@@ -1,7 +1,7 @@
 /* 案例中心渲染脚本 —— 数据来自 window.CASE_DATA */
 (function () {
   var D = window.CASE_DATA || {};
-  var ORDER = ['c001', 'c002'];
+  var ORDER = ['c001', 'c002', 'c003'];
   var IDS = ORDER.filter(function (k) { return D[k]; });
   if (!IDS.length) { IDS = Object.keys(D); }
 
@@ -84,6 +84,31 @@
       h += '</div>';
     }
     h += '</div>';
+    return h;
+  }
+
+  function adrBlock(c) {
+    var a = c.adr;
+    if (!a) return '';
+    var h = '<h2 class="sec">' + esc(a.title) + '</h2>' +
+      '<div class="sec-t">' + esc(a.note) + '</div>';
+    if (a.highlights && a.highlights.length) {
+      h += '<div class="adr-hl">';
+      a.highlights.forEach(function (x) { h += '<div class="adr-h">' + esc(x) + '</div>'; });
+      h += '</div>';
+    }
+    h += '<div class="card"><table class="mtable adr-t"><thead><tr>' +
+      '<th>不良反应条目</th><th>国内说明书</th><th>国外（FDA / EMA / MHRA）</th><th>你要盯什么</th></tr></thead><tbody>';
+    (a.rows || []).forEach(function (r) {
+      h += '<tr><td class="t-first" data-label="不良反应条目">' + esc(r.item) + '</td>' +
+        '<td data-label="国内说明书">' + esc(r.cn) + '</td>' +
+        '<td data-label="国外（FDA / EMA / MHRA）">' + esc(r.intl) + '</td>' +
+        '<td data-label="你要盯什么" style="color:#c084fc">' + esc(r.watch) + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    h += '<div class="adr-src"><b>来源：</b><ul>';
+    (a.sources || []).forEach(function (x) { h += '<li>' + esc(x) + '</li>'; });
+    h += '</ul></div></div>';
     return h;
   }
 
@@ -273,7 +298,7 @@
     var c = D[cur];
     var v = document.getElementById('view');
     if (!c) { v.innerHTML = '<div class="card">暂无数据</div>'; return; }
-    v.innerHTML = head(c) + planBlock(c) + plainBlock(c) + profileBlock(c) + findingsBlock(c) + gapsBlock(c) + metricsBlock(c) + pathwayBlock(c) +
+    v.innerHTML = head(c) + planBlock(c) + plainBlock(c) + profileBlock(c) + adrBlock(c) + findingsBlock(c) + gapsBlock(c) + metricsBlock(c) + pathwayBlock(c) +
       pendingBlock(c) + nextBlock(c) + docsBlock(c);
     renderTabs();
     window.scrollTo({ top: 0, behavior: 'smooth' });

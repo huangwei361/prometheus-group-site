@@ -215,6 +215,12 @@ section{padding:60px 25px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
 .hero h1,.hero-slogan,.hero-sub,.hero-btns{animation:fadeUp .8s ease-out forwards}
 .hero-slogan{animation-delay:.2s}.hero-sub{animation-delay:.4s}.hero-btns{animation-delay:.6s}
+
+/* 隐藏浏览器滚动条（页面仍可正常滚动） */
+html, body { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display: none; }
+* { scrollbar-width: none; -ms-overflow-style: none; }
+*::-webkit-scrollbar { width: 0; height: 0; display: none; }
 </style>
 </head>
 <body>
@@ -485,6 +491,13 @@ section{padding:60px 25px}
 <h4>高血脂长期跟踪</h4>
 <p>血脂四项与风险因子盘面、服药依从性、亚临床动脉粥样硬化三条线并行，建立可长期复用的管理节奏。</p>
 <div class="cc-tags"><span>心血管风险</span><span>用药依从性</span><span>生活方式干预</span></div>
+<div class="cc-go">进入案例 →</div>
+</a>
+<a class="case-card" href="cases/index.html">
+<div class="cc-badge">C-003</div>
+<h4>雄激素性脱发长期用药</h4>
+<p>非那雄胺 1mg 服用约一年、两次停药—复发—再服的真实过程。跟踪依从性、疗效客观化（照片与脱落计数）与国内外不良反应对照。</p>
+<div class="cc-tags"><span>长期用药管理</span><span>依从性</span><span>不良反应监测</span></div>
 <div class="cc-go">进入案例 →</div>
 </a>
 </div>
