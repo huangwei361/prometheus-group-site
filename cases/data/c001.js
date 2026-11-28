@@ -406,6 +406,216 @@ window.CASE_DATA['c001'] = {
                         "note":  "钾 4.00 回正常、钙 2.05 仍低、磷 0.74↓、镁 0.88"
                     }
                 ],
+    "compare_note":  "上次 = 2026-11-15 采样 / 11-16 报告；本次 = 2026-11-26；复查 = 2026-11-28。「未测」表示该时间点没有这个项目。判读为 AI 草稿，供与主治医师核对。",
+    "compare":  [
+                    {
+                        "name":  "ALT 丙氨酸氨基转移酶",
+                        "unit":  "U/L",
+                        "prev":  "6",
+                        "cur":  "8",
+                        "re":  "—",
+                        "dir":  "stable",
+                        "read":  "两次均低于下限(9)，无炎症反弹"
+                    },
+                    {
+                        "name":  "AST 天门冬氨酸氨基转移酶",
+                        "unit":  "U/L",
+                        "prev":  "25",
+                        "cur":  "21",
+                        "re":  "—",
+                        "dir":  "stable",
+                        "read":  "正常"
+                    },
+                    {
+                        "name":  "ALP 碱性磷酸酶",
+                        "unit":  "U/L",
+                        "prev":  "35",
+                        "cur":  "32",
+                        "re":  "—",
+                        "dir":  "stable",
+                        "read":  "持续低于下限(45)，值得单独问"
+                    },
+                    {
+                        "name":  "TBIL 总胆红素",
+                        "unit":  "μmol/L",
+                        "prev":  "22.5",
+                        "cur":  "15.2",
+                        "re":  "—",
+                        "dir":  "better",
+                        "read":  "正常且回落"
+                    },
+                    {
+                        "name":  "ALB 白蛋白",
+                        "unit":  "g/L",
+                        "prev":  "34.2",
+                        "cur":  "31.8",
+                        "re":  "—",
+                        "dir":  "worse",
+                        "read":  "继续下滑——合成/营养线要查"
+                    },
+                    {
+                        "name":  "TP 总蛋白",
+                        "unit":  "g/L",
+                        "prev":  "63.2",
+                        "cur":  "59.9",
+                        "re":  "—",
+                        "dir":  "worse",
+                        "read":  "继续下滑"
+                    },
+                    {
+                        "name":  "A/G 白球比",
+                        "unit":  "",
+                        "prev":  "1.18",
+                        "cur":  "1.13",
+                        "re":  "—",
+                        "dir":  "worse",
+                        "read":  "略低于下限(1.20)"
+                    },
+                    {
+                        "name":  "TBA 总胆汁酸",
+                        "unit":  "μmol/L",
+                        "prev":  "25.9",
+                        "cur":  "14.6",
+                        "re":  "—",
+                        "dir":  "better",
+                        "read":  "仍高于上限(12)但明显回落"
+                    },
+                    {
+                        "name":  "DBIL 直接胆红素",
+                        "unit":  "μmol/L",
+                        "prev":  "9.8",
+                        "cur":  "7.2",
+                        "re":  "—",
+                        "dir":  "better",
+                        "read":  "已回正常"
+                    },
+                    {
+                        "name":  "CG 甘胆酸",
+                        "unit":  "mg/L",
+                        "prev":  "2.1",
+                        "cur":  "1.1",
+                        "re":  "—",
+                        "dir":  "stable",
+                        "read":  "正常"
+                    },
+                    {
+                        "name":  "GGT γ-谷氨酰转移酶",
+                        "unit":  "U/L",
+                        "prev":  "13",
+                        "cur":  "10",
+                        "re":  "—",
+                        "dir":  "stable",
+                        "read":  "正常"
+                    },
+                    {
+                        "name":  "MAO 单胺氧化酶",
+                        "unit":  "U/L",
+                        "prev":  "\u003c3.0",
+                        "cur":  "\u003c3.0",
+                        "re":  "—",
+                        "dir":  "stable",
+                        "read":  "正常"
+                    },
+                    {
+                        "name":  "5\u0027-NT 5\u0027-核苷酸酶",
+                        "unit":  "U/L",
+                        "prev":  "2.5",
+                        "cur":  "2.4",
+                        "re":  "—",
+                        "dir":  "stable",
+                        "read":  "正常"
+                    },
+                    {
+                        "name":  "GDH 谷氨酸脱氢酶",
+                        "unit":  "U/L",
+                        "prev":  "1.9",
+                        "cur":  "1.3",
+                        "re":  "—",
+                        "dir":  "stable",
+                        "read":  "正常"
+                    },
+                    {
+                        "name":  "钾 K",
+                        "unit":  "mmol/L",
+                        "prev":  "未测",
+                        "cur":  "2.96↓",
+                        "re":  "4.00",
+                        "dir":  "better",
+                        "read":  "中度低钾出现过，已纠正；原因待查"
+                    },
+                    {
+                        "name":  "钙 Ca",
+                        "unit":  "mmol/L",
+                        "prev":  "未测",
+                        "cur":  "1.99↓",
+                        "re":  "2.05↓",
+                        "dir":  "worse",
+                        "read":  "两次均低，持续中"
+                    },
+                    {
+                        "name":  "磷 P",
+                        "unit":  "mmol/L",
+                        "prev":  "未测",
+                        "cur":  "未测",
+                        "re":  "0.74↓",
+                        "dir":  "new",
+                        "read":  "11-28 新见偏低"
+                    },
+                    {
+                        "name":  "镁 Mg",
+                        "unit":  "mmol/L",
+                        "prev":  "未测",
+                        "cur":  "未测",
+                        "re":  "0.88",
+                        "dir":  "stable",
+                        "read":  "正常"
+                    },
+                    {
+                        "name":  "免疫球蛋白G IgG",
+                        "unit":  "g/L",
+                        "prev":  "14.23（11-16）",
+                        "cur":  "未测",
+                        "re":  "未测",
+                        "dir":  "stable",
+                        "read":  "正常 → 支持缓解期"
+                    },
+                    {
+                        "name":  "免疫球蛋白A IgA",
+                        "unit":  "g/L",
+                        "prev":  "6.210（11-16）",
+                        "cur":  "未测",
+                        "re":  "未测",
+                        "dir":  "stable",
+                        "read":  "持续超标（背景性异常）"
+                    },
+                    {
+                        "name":  "免疫球蛋白M IgM",
+                        "unit":  "g/L",
+                        "prev":  "0.260（11-16）",
+                        "cur":  "未测",
+                        "re":  "未测",
+                        "dir":  "stable",
+                        "read":  "持续偏低"
+                    },
+                    {
+                        "name":  "估算肾小球滤过率 eGFR",
+                        "unit":  "ml/min/1.73m²",
+                        "prev":  "未测",
+                        "cur":  "94.9",
+                        "re":  "—",
+                        "dir":  "new",
+                        "read":  "首测正常"
+                    },
+                    {
+                        "name":  "促甲状腺激素 TSH",
+                        "unit":  "mIU/L",
+                        "prev":  "未测",
+                        "cur":  "0.888",
+                        "re":  "—",
+                        "dir":  "new",
+                        "read":  "首测正常"
+                    }
+                ],
     "metric_groups":  [
                           {
                               "name":  "疾病活动度（核心）",

@@ -185,6 +185,25 @@
   }
 
 
+  function compareBlock(c) {
+    if (!c.compare || !c.compare.length) return '';
+    var dirCls = { better: 'better', worse: 'worse', new: 'new', stable: 'stable', first: 'new' };
+    var dirTxt = { better: '好转', worse: '走弱', new: '新增', stable: '平稳', first: '首测' };
+    var h = '<h2 class="sec">指标对比（上次 vs 本次） Indicator Comparison</h2>' +
+      '<div class="sec-t">' + esc(c.compare_note || '') + '</div>' +
+      '<div class="card"><table class="mtable"><thead><tr><th>指标</th><th>上次 11-15/16</th><th>本次 11-26</th><th>复查 11-28</th><th>变化与判读</th></tr></thead><tbody>';
+    c.compare.forEach(function (r) {
+      h += '<tr><td class="t-first" data-label="指标">' + esc(r.name) +
+        (r.unit ? ' <span style="color:#7d6f96;font-size:.85em">' + esc(r.unit) + '</span>' : '') + '</td>' +
+        '<td data-label="上次">' + esc(r.prev) + '</td>' +
+        '<td data-label="本次">' + esc(r.cur) + '</td>' +
+        '<td data-label="复查">' + esc(r.re || '—') + '</td>' +
+        '<td data-label="变化"><span class="cmp ' + (dirCls[r.dir] || 'stable') + '">' + (dirTxt[r.dir] || '平稳') + '</span> ' +
+        '<span style="color:#a99cc4">' + esc(r.read) + '</span></td></tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+
   function pathwayBlock(c) {
     var h = '';
     if (c.pathway && c.pathway.length) {
@@ -312,7 +331,7 @@
     var c = D[cur];
     var v = document.getElementById('view');
     if (!c) { v.innerHTML = '<div class="card">暂无数据</div>'; return; }
-    v.innerHTML = head(c) + planBlock(c) + plainBlock(c) + profileBlock(c) + adrBlock(c) + findingsBlock(c) + gapsBlock(c) + metricsBlock(c) + pathwayBlock(c) +
+    v.innerHTML = head(c) + planBlock(c) + plainBlock(c) + profileBlock(c) + adrBlock(c) + findingsBlock(c) + gapsBlock(c) + metricsBlock(c) + compareBlock(c) + pathwayBlock(c) +
       pendingBlock(c) + nextBlock(c) + docsBlock(c) + reportsBlock(c);
     renderTabs();
     window.scrollTo({ top: 0, behavior: 'smooth' });

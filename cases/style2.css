@@ -89,3 +89,10 @@
 .rep figcaption span{display:block;margin-top:4px;color:#a99cc4;font-size:.94em}
 @media(max-width:768px){.reps{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
   .rep figcaption{font-size:.74em;padding:8px 9px 9px}}
+
+/* ---------- 指标对比方向徽章 ---------- */
+.cmp{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.78em;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+.cmp.better{color:#34d399;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.28)}
+.cmp.worse{color:#fbbf24;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3)}
+.cmp.new{color:#c084fc;background:rgba(192,132,252,.12);border:1px solid rgba(192,132,252,.3)}
+.cmp.stable{color:#a99cc4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
