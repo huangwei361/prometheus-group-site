@@ -77,3 +77,15 @@
 .adr-src b{color:#c084fc}
 .adr-src ul{margin:6px 0 0;padding-left:20px}
 .adr-src li{margin:3px 0}
+
+/* ---------- 报告原件（已脱敏） ---------- */
+.reps{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:6px 0 4px}
+.rep{margin:0;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rep a{display:block}
+.rep img{width:100%;height:auto;display:block;transition:transform .25s}
+.rep a:hover img{transform:scale(1.02)}
+.rep figcaption{padding:10px 12px 12px;font-size:.82em;line-height:1.6;color:var(--tx2)}
+.rep figcaption b{color:var(--p3);letter-spacing:.5px}
+.rep figcaption span{display:block;margin-top:4px;color:#a99cc4;font-size:.94em}
+@media(max-width:768px){.reps{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .rep figcaption{font-size:.74em;padding:8px 9px 9px}}

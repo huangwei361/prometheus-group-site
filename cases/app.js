@@ -273,6 +273,20 @@
     return h;
   }
 
+  function reportsBlock(c) {
+    if (!c.reports || !c.reports.length) return '';
+    var h = '<h2 class="sec">报告原件（已脱敏） Report Scans</h2>' +
+      '<div class="sec-t">按日期归档的化验单截图；姓名、登记号、科室、报告医生与标本号已遮罩。点击可看大图。</div>' +
+      '<div class="reps">';
+    c.reports.forEach(function (r) {
+      h += '<figure class="rep"><a href="' + esc(r.file) + '" target="_blank" rel="noopener">' +
+        '<img src="' + esc(r.file) + '" alt="' + esc(r.title) + '" loading="lazy"></a>' +
+        '<figcaption><b>' + esc(r.date) + '</b>　' + esc(r.title) +
+        '<span>' + esc(r.note) + '</span></figcaption></figure>';
+    });
+    return h + '</div>';
+  }
+
   function stats() {
     var m = 0, g = 0, dates = [];
     var pend = 0, nodes = 0;
@@ -299,7 +313,7 @@
     var v = document.getElementById('view');
     if (!c) { v.innerHTML = '<div class="card">暂无数据</div>'; return; }
     v.innerHTML = head(c) + planBlock(c) + plainBlock(c) + profileBlock(c) + adrBlock(c) + findingsBlock(c) + gapsBlock(c) + metricsBlock(c) + pathwayBlock(c) +
-      pendingBlock(c) + nextBlock(c) + docsBlock(c);
+      pendingBlock(c) + nextBlock(c) + docsBlock(c) + reportsBlock(c);
     renderTabs();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }

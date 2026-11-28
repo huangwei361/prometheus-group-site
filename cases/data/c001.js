@@ -368,6 +368,44 @@ window.CASE_DATA['c001'] = {
                                  "若激素长期稳定减到很低，硫唑嘌呤要吃多久：是长期维持还是以后也能停"
                              ]
              },
+    "reports":  [
+                    {
+                        "date":  "2026-11-26",
+                        "title":  "电解质 + 肾功能（报告 07:21）第 1 页",
+                        "file":  "reports/2026-11-26/electrolytes-renal-0721-p1.jpg",
+                        "note":  "钾 2.96↓、钙 1.99↓；姓名/登记号/科室/医生/标本号已遮罩"
+                    },
+                    {
+                        "date":  "2026-11-26",
+                        "title":  "电解质 + 肾功能（报告 07:21）第 2 页",
+                        "file":  "reports/2026-11-26/electrolytes-renal-0721-p2.jpg",
+                        "note":  "肌酐 55↓、eGFR 94.9、尿素 3.72、尿酸 261"
+                    },
+                    {
+                        "date":  "2026-11-26",
+                        "title":  "甲功三项（报告 09:29）",
+                        "file":  "reports/2026-11-26/thyroid-0929.jpg",
+                        "note":  "TSH 0.888、FT3 3.30、FT4 19.34，均在范围内"
+                    },
+                    {
+                        "date":  "2026-11-26",
+                        "title":  "肝功能全套 第 1 页（报告时间截图未捕获，待核实）",
+                        "file":  "reports/2026-11-26/liver-panel-p1.jpg",
+                        "note":  "ALT 8、AST 21、白蛋白 31.8↓、总蛋白 59.9↓、总胆汁酸 14.6↑"
+                    },
+                    {
+                        "date":  "2026-11-26",
+                        "title":  "肝功能全套 第 2 页",
+                        "file":  "reports/2026-11-26/liver-panel-p2.jpg",
+                        "note":  "GGT 10、MAO \u003c3.0、5\u0027-NT 2.4、GDH 1.3"
+                    },
+                    {
+                        "date":  "2026-11-28",
+                        "title":  "电解质复查（报告 09:19）",
+                        "file":  "reports/2026-11-28/electrolytes-recheck-0919.jpg",
+                        "note":  "钾 4.00 回正常、钙 2.05 仍低、磷 0.74↓、镁 0.88"
+                    }
+                ],
     "metric_groups":  [
                           {
                               "name":  "疾病活动度（核心）",
