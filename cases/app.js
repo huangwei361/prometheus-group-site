@@ -206,8 +206,7 @@
 
 
   function fmtD(d) {
-    var y = d.slice(0, 4);
-    return y === "2026" ? d.slice(5).replace("-", "/") : y.slice(2) + "/" + d.slice(5, 7);
+    return d; /* 完整日期 YYYY-MM-DD，最不易误读 */
   }
 
   function chartSVG(sr) {
@@ -238,7 +237,8 @@
       if (sr.ref) { if (p.v < sr.ref[0]) col = '#fbbf24'; else if (p.v > sr.ref[1]) col = '#f87171'; }
       g += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="5.5" fill="' + col + '" stroke="#0b0714" stroke-width="2"/>';
       g += '<text x="' + X(i).toFixed(1) + '" y="' + (Y(p.v) - 11).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">' + p.v + '</text>';
-      g += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="10" fill="#a99cc4">' + esc(fmtD(p.d)) + '</text>';
+      var anch = pts.length === 1 ? 'middle' : (i === 0 ? 'start' : 'end');
+      g += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="' + anch + '" font-size="9.5" fill="#a99cc4">' + esc(fmtD(p.d)) + '</text>';
     });
     return g + '</svg>';
   }
