@@ -355,7 +355,7 @@
   function reportsBlock(c) {
     if (!c.reports || !c.reports.length) return '';
     var h = '<h2 class="sec">报告原件（已脱敏） Report Scans</h2>' +
-      '<div class="sec-t">按日期归档的化验单截图；姓名、登记号、科室、报告医生与标本号已遮罩。点击可看大图。</div>' +
+      '<div class="sec-t">按日期归档的化验单截图；发布图仅保留「报告时间 + 结果表格」两块区域，标识区（姓名/登记号/科室/医生/标本号/年龄）不进入图片。点击可看大图。</div>' +
       '<div class="reps">';
     c.reports.forEach(function (r) {
       h += '<figure class="rep"><a href="' + esc(r.file) + '" target="_blank" rel="noopener">' +
