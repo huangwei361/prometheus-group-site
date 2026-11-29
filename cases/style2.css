@@ -118,3 +118,17 @@
 .brow .bv.warn{color:#fbbf24}
 .brow .bd{font-size:.7em;color:#7d6f96}
 @media(max-width:768px){.brow{grid-template-columns:1fr;gap:4px}.brow .bn{margin-bottom:2px}}
+
+/* ---------- 趋势图直观化 ---------- */
+.story-h{margin:20px 0 10px;font-size:1em;padding:7px 12px;border-radius:10px;border:1px solid var(--line);letter-spacing:.4px}
+.story-h.st-better{color:#34d399;background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.3)}
+.story-h.st-worse{color:#fbbf24;background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.3)}
+.story-h.st-stable{color:#a99cc4;background:rgba(255,255,255,.04)}
+.story-h.st-background{color:#8ef0dd;background:rgba(14,165,164,.08);border-color:rgba(14,165,164,.3)}
+.story-h.st-watch{color:#c084fc;background:rgba(192,132,252,.08);border-color:rgba(192,132,252,.3)}
+.story-h.st-bars{color:#9fe8dc;background:rgba(59,130,246,.06)}
+.chart .ch-say{font-size:.8em;color:#cde8e2;line-height:1.55;margin:2px 0 4px}
+.delta{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:.72em;font-weight:800;vertical-align:1px}
+.delta.ok{color:#34d399;background:rgba(52,211,153,.14)}
+.delta.warn{color:#fbbf24;background:rgba(251,191,36,.14)}
+.delta.flat{color:#a99cc4;background:rgba(255,255,255,.07)}
