@@ -204,6 +204,66 @@
     return h + '</tbody></table></div>';
   }
 
+  function chartSVG(sr) {
+    var pts = sr.points, W = 320, H = 150, PL = 12, PR = 12, PT = 18, PB = 30;
+    var vals = pts.map(function (p) { return p.v; });
+    if (sr.ref) { vals.push(sr.ref[0], sr.ref[1]); }
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    var pad = (mx - mn) * 0.25;
+    if (!(pad > 0)) { pad = Math.abs(mx) * 0.25 || 1; }
+    mn -= pad; mx += pad;
+    function X(i) { return pts.length === 1 ? (W - PL - PR) / 2 + PL : PL + i * (W - PL - PR) / (pts.length - 1); }
+    function Y(v) { return PT + (mx - v) * (H - PT - PB) / (mx - mn); }
+    var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(sr.name) + '">';
+    if (sr.ref) {
+      var y1 = Y(sr.ref[1]), y2 = Y(sr.ref[0]);
+      g += '<rect x="' + PL + '" y="' + y1 + '" width="' + (W - PL - PR) + '" height="' + Math.max(2, y2 - y1) + '" fill="rgba(52,211,153,.10)"/>';
+      g += '<text x="' + (W - PR) + '" y="' + (y1 + 10) + '" text-anchor="end" font-size="9" fill="#5eead4">ref ' + sr.ref[0] + '~' + sr.ref[1] + '</text>';
+    }
+    if (pts.length > 1) {
+      var d = '';
+      pts.forEach(function (p, i) { d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p.v).toFixed(1) + ' '; });
+      g += '<path d="' + d + '" fill="none" stroke="#c084fc" stroke-width="2"/>';
+    }
+    pts.forEach(function (p, i) {
+      var col = '#34d399';
+      if (sr.ref) { if (p.v < sr.ref[0]) col = '#fbbf24'; else if (p.v > sr.ref[1]) col = '#f87171'; }
+      g += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="4.5" fill="' + col + '" stroke="#0b0714" stroke-width="1.5"/>';
+      g += '<text x="' + X(i).toFixed(1) + '" y="' + (Y(p.v) - 9).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#eef6f4">' + p.v + '</text>';
+      g += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9" fill="#a99cc4">' + esc(p.d.slice(2, 4) + '-' + p.d.slice(5)) + '</text>';
+    });
+    return g + '</svg>';
+  }
+
+  function trendsBlock(c) {
+    if (!c.series || !c.series.length) return '';
+    var h = '<h2 class="sec">趋势图与对比 Trends & Comparison</h2>' +
+      '<div class="sec-t">' + esc(c.series_note || '') + '</div><div class="charts">';
+    c.series.forEach(function (sr) {
+      h += '<div class="chart"><div class="ch-t">' + esc(sr.name) +
+        (sr.unit ? ' <span>' + esc(sr.unit) + '</span>' : '') + '</div>' + chartSVG(sr) +
+        (sr.note ? '<div class="ch-n">' + esc(sr.note) + '</div>' : '') + '</div>';
+    });
+    h += '</div>';
+    // 上次 vs 本次 对比条
+    var rows = c.series.filter(function (sr) { return sr.points.length >= 2 && sr.good !== 'mid'; });
+    if (rows.length) {
+      h += '<h3 style="margin:22px 0 8px;font-size:1em;color:#9fe8dc">上次 vs 本次（条长按比例，颜色=方向）</h3><div class="bars">';
+      rows.forEach(function (sr) {
+        var a = sr.points[0], b = sr.points[sr.points.length - 1];
+        var mx = Math.max(Math.abs(a.v), Math.abs(b.v)) || 1;
+        var better = sr.good === 'down' ? b.v < a.v : b.v > a.v;
+        h += '<div class="brow"><div class="bn">' + esc(sr.name) + '</div>' +
+          '<div class="bl"><span class="bv">' + a.v + '</span><i class="bar prev" style="width:' + (Math.abs(a.v) / mx * 100).toFixed(1) + '%"></i>' +
+          '<span class="bd">' + esc(a.d.slice(5)) + '</span></div>' +
+          '<div class="bl"><span class="bv ' + (better ? 'ok' : 'warn') + '">' + b.v + '</span><i class="bar ' + (better ? 'ok' : 'warn') + '" style="width:' + (Math.abs(b.v) / mx * 100).toFixed(1) + '%"></i>' +
+          '<span class="bd">' + esc(b.d.slice(5)) + '</span></div></div>';
+      });
+      h += '</div>';
+    }
+    return h;
+  }
+
   function pathwayBlock(c) {
     var h = '';
     if (c.pathway && c.pathway.length) {
@@ -331,7 +391,7 @@
     var c = D[cur];
     var v = document.getElementById('view');
     if (!c) { v.innerHTML = '<div class="card">暂无数据</div>'; return; }
-    v.innerHTML = head(c) + planBlock(c) + plainBlock(c) + profileBlock(c) + adrBlock(c) + findingsBlock(c) + gapsBlock(c) + metricsBlock(c) + compareBlock(c) + pathwayBlock(c) +
+    v.innerHTML = head(c) + planBlock(c) + plainBlock(c) + profileBlock(c) + adrBlock(c) + findingsBlock(c) + gapsBlock(c) + metricsBlock(c) + compareBlock(c) + trendsBlock(c) + pathwayBlock(c) +
       pendingBlock(c) + nextBlock(c) + docsBlock(c) + reportsBlock(c);
     renderTabs();
     window.scrollTo({ top: 0, behavior: 'smooth' });

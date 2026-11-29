@@ -96,3 +96,25 @@
 .cmp.worse{color:#fbbf24;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3)}
 .cmp.new{color:#c084fc;background:rgba(192,132,252,.12);border:1px solid rgba(192,132,252,.3)}
 .cmp.stable{color:#a99cc4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+
+/* ---------- 趋势图与对比 ---------- */
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:6px 0 4px}
+.chart{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px 10px 6px}
+.chart .ch-t{font-size:.86em;font-weight:700;color:#eef6f4;margin-bottom:2px}
+.chart .ch-t span{color:#7d6f96;font-weight:400;font-size:.85em}
+.chart svg{width:100%;height:auto;display:block}
+.chart .ch-n{font-size:.74em;color:#a99cc4;line-height:1.5;padding:2px 2px 6px}
+.bars{display:flex;flex-direction:column;gap:8px}
+.brow{display:grid;grid-template-columns:minmax(120px,26%) 1fr 1fr;gap:8px;align-items:center;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.brow .bn{font-size:.82em;color:#eef6f4;font-weight:600}
+.brow .bl{display:flex;align-items:center;gap:6px;min-width:0}
+.brow .bar{display:inline-block;height:10px;border-radius:999px;min-width:3px}
+.brow .bar.prev{background:#6b7280}
+.brow .bar.ok{background:#34d399}
+.brow .bar.warn{background:#fbbf24}
+.brow .bv{font-size:.8em;font-weight:700;color:#cfc4e4;min-width:44px;text-align:right}
+.brow .bv.ok{color:#34d399}
+.brow .bv.warn{color:#fbbf24}
+.brow .bd{font-size:.7em;color:#7d6f96}
+@media(max-width:768px){.brow{grid-template-columns:1fr;gap:4px}.brow .bn{margin-bottom:2px}}
