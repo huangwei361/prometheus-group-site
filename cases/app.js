@@ -191,13 +191,14 @@
     var dirTxt = { better: '好转', worse: '走弱', new: '新增', stable: '平稳', first: '首测' };
     var h = '<h2 class="sec">指标对比（上次 vs 本次） Indicator Comparison</h2>' +
       '<div class="sec-t">' + esc(c.compare_note || '') + '</div>' +
-      '<div class="card"><table class="mtable"><thead><tr><th>指标</th><th>上次 11-15/16</th><th>本次 11-26</th><th>复查 11-28</th><th>变化与判读</th></tr></thead><tbody>';
+      '<div class="card"><table class="mtable"><thead><tr><th>指标</th><th>11-15/16</th><th>11-26</th><th>11-28</th><th>12-08</th><th>变化与判读</th></tr></thead><tbody>';
     c.compare.forEach(function (r) {
       h += '<tr><td class="t-first" data-label="指标">' + esc(r.name) +
         (r.unit ? ' <span style="color:#7d6f96;font-size:.85em">' + esc(r.unit) + '</span>' : '') + '</td>' +
         '<td data-label="上次">' + esc(r.prev) + '</td>' +
         '<td data-label="本次">' + esc(r.cur) + '</td>' +
         '<td data-label="复查">' + esc(r.re || '—') + '</td>' +
+        '<td data-label="12-08">' + esc(r.d08 || '—') + '</td>' +
         '<td data-label="变化"><span class="cmp ' + (dirCls[r.dir] || 'stable') + '">' + (dirTxt[r.dir] || '平稳') + '</span> ' +
         '<span style="color:#a99cc4">' + esc(r.read) + '</span></td></tr>';
     });
