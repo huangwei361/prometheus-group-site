@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C-001 批次详解报告：2026-12-08 五项异常 | 普罗米修斯集团</title>
+<style>
+:root{--p1:#8b5cf6;--p2:#7c3aed;--p3:#c4b5fd;--bg:#0a0612;--card:#120b20;--tx:#e8e4f0;--tx2:#9d94b5;--line:rgba(168,85,247,.18);--acc:#38bdf8;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--tx);line-height:1.85;padding:0 0 80px}
+.doc{max-width:940px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:100;background:rgba(10,6,18,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-size:1.05em;font-weight:700;letter-spacing:3px;color:#fff}
+.logo span{font-size:.55em;color:var(--tx2);letter-spacing:2px;display:block}
+.nav-links{display:flex;gap:22px;flex-wrap:wrap}
+.nav-links a{color:var(--tx2);text-decoration:none;font-size:.82em;letter-spacing:1px}
+.nav-links a:hover{color:var(--p3)}
+.hero{padding:48px 0 26px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.hero .tag{display:inline-block;padding:5px 16px;border:1px solid var(--line);border-radius:30px;font-size:.7em;letter-spacing:2px;color:var(--tx2);margin-bottom:14px}
+.hero h1{font-size:clamp(1.6em,3.8vw,2.4em);font-weight:700;letter-spacing:1px;margin-bottom:10px}
+.hero p{color:var(--tx2);font-size:.9em}
+.crumb{font-size:.8em;color:var(--tx2);margin-bottom:14px}
+.crumb a{color:var(--acc);text-decoration:none}
+h1{font-size:1.9em;margin:34px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h2{font-size:1.35em;margin:36px 0 14px;color:var(--p3);padding-top:6px}
+h3{font-size:1.1em;margin:24px 0 10px;color:#fff}
+h4{font-size:1em;margin:18px 0 8px;color:var(--acc)}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:7px 0}
+a{color:var(--acc)}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+code{background:rgba(168,85,247,.14);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:Consolas,Monaco,monospace}
+blockquote{border-left:3px solid var(--p2);background:rgba(124,58,237,.07);padding:14px 18px;margin:16px 0;border-radius:0 8px 8px 0;color:var(--tx2);font-size:.92em}
+blockquote p{margin:6px 0}
+table.md-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.9em;display:block;overflow-x:auto}
+table.md-table th{background:rgba(168,85,247,.14);color:#fff;text-align:left;padding:10px 12px;border:1px solid var(--line);white-space:nowrap}
+table.md-table td{padding:9px 12px;border:1px solid rgba(255,255,255,.06);vertical-align:top}
+table.md-table tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+strong{color:#fff}
+footer{max-width:940px;margin:50px auto 0;padding:22px 24px;border-top:1px solid var(--line);color:var(--tx2);font-size:.8em;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.card:hover{border-color:rgba(168,85,247,.4)}
+.card .t{font-size:1.05em;font-weight:700;color:#fff;margin-bottom:6px}
+.card .m{font-size:.8em;color:var(--tx2);margin-bottom:8px}
+.card .s{font-size:.9em;color:var(--tx)}
+.badge{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:20px;font-size:.72em;color:var(--p3);margin-right:8px}
+.rule{font-size:.86em;color:var(--tx2)}
+@media(max-width:640px){.nav-in{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in">
+<div class="logo">PROMETHEUS<span>普罗米修斯集团</span></div>
+<div class="nav-links">
+<a href="../../index.html">集团首页</a>
+<a href="../index.html">案例跟踪中心</a>
+<a href="index.html">批次报告索引</a>
+<a href="../案例跟踪工作手册.html">工作手册</a>
+</div>
+</div></nav>
+
+<div class="hero"><div class="doc">
+<div class="crumb"><a href="../index.html">案例跟踪中心</a> › <a href="index.html">批次详解报告</a> › C-001 批次详解报告：2026-12-08 五项异常</div>
+<span class="tag">BATCH DETAIL REPORT</span>
+<h1>C-001 批次详解报告：2026-12-08 五项异常</h1>
+<p>案例 C-001 ｜ 报告日期 2026-12-08（报告时间 07:49–08:56）｜ 采样日期推断为 2026-12-07（待核实）｜ 数据来源：化验单截图（已脱敏，已录入 `data/c001-*.json`）</p>
+</div></div>
+
+<div class="doc">
+<h1>C-001 批次详解报告：2026-12-08 五项异常</h1>
+<blockquote>案例 C-001 ｜ 报告日期 2026-12-08（报告时间 07:49–08:56）｜ 采样日期推断为 2026-12-07（待核实）｜ 数据来源：化验单截图（已脱敏，已录入 <code>data/c001-*.json</code>）</blockquote>
+<p><strong>一句话结论</strong>：本批 5 项异常中，超敏C反应蛋白升高、红细胞降低、白蛋白下降三项可能同源，最需要先问明 12 月初的就诊原因与新增用药。低钾复发与胆汁酸反弹更可能与药物、摄入和采血条件有关。</p>
+<blockquote>本报告为 AI 辅助生成的解读草稿，供与主治医师核对使用，不构成诊疗结论。所有检查与用药调整由主治医师决定。不自行购药、加量或停用激素。</blockquote>
+<hr>
+<h2>0. 阅读说明 Reading Guide</h2>
+<ul><li><strong>【事实】</strong> 来自化验单的数值与日期。</li><li><strong>【分析推断】</strong> 基于事实与医学标准的推理，需逐项排除。</li><li><strong>【需核实】</strong> 目前缺少的证据。</li><li><strong>【处理方向】</strong> 须由主治医师决定的选项，不是医嘱。</li></ul>
+<h2>0.1 本批五项异常速览 Batch Overview</h2>
+<table class="md-table"><thead><tr><th>信号 Signal</th><th>本次数值（参考区间）</th><th>走势 Trend</th><th>一句话 One-liner</th></tr></thead><tbody><tr><td>低钾复发 Hypokalemia</td><td>血钾 3.21（3.50–5.30）</td><td>2.96 → 4.00 → 3.21</td><td>纠正后再次下降，病因未除</td></tr><tr><td>白蛋白第三次下降 Hypoalbuminemia</td><td>白蛋白 30.9（40–55）</td><td>34.2 → 31.8 → 30.9</td><td>总蛋白、白球比、胆固醇同向偏低</td></tr><tr><td>胆汁酸反弹 Total Bile Acids</td><td>总胆汁酸 22.7（0–12）</td><td>25.9 → 14.6 → 22.7</td><td>需先排除采血条件与用药依从性</td></tr><tr><td>超敏C反应蛋白首测升高 hs-CRP</td><td>11.61（0.00–3.00）</td><td>首次记录</td><td>转氨酶不高，炎症来源更可能在肝外</td></tr><tr><td>红细胞降低 Low RBC</td><td>红细胞 3.04（4.30–5.80）</td><td>首次记录</td><td>血红蛋白与血小板页未捕获，性质未定</td></tr></tbody></table>
+<hr>
+<h2>1. 低钾复发（血钾 Potassium 3.21，参考 3.50–5.30）</h2>
+<p><strong>【事实】</strong> 2026-11-26 血钾 2.96，2026-11-28 纠正至 4.00，2026-12-08 再次降至 3.21。同批肾功能：eGFR 96.6、肌酐 52.6、尿素 6.29。</p>
+<p><strong>【分析推断】可能原因（需逐项排除）</strong></p>
+<ol><li>药物：利尿剂（呋塞米、氢氯噻嗪）是最常见的可治原因。糖皮质激素有轻度盐皮质激素样作用，可增加钾排出；影响大小取决于剂量，而当前每日 1 片的毫克规格尚未确认。</li><li>补钾未持续：11-28 纠正到 4.00 后是否停用口服钾剂、12 月是否再次补钾，均需核实。若只在偏低时短期补钾，血钾会再次下降。</li><li>摄入不足：进食量下降时钾摄入随之减少。</li><li>消化道丢失：腹泻、呕吐。</li><li>肾性丢失：本次肾功能不支持肾衰竭性丢失；肾小管性丢失需尿钾与尿钠判断。</li><li>低镁：低镁会使低钾难以纠正，需查血镁（Serum Magnesium）。</li><li>酸碱因素：CO2 28.9 在参考范围内，不支持明显碱中毒性低钾。</li></ol>
+<p><strong>【需核实】</strong> 完整用药清单（有无利尿剂、有无在服钾剂）；12 月有无腹泻或呕吐；进食量与体重；血镁；必要时尿钾与尿钠。</p>
+<p><strong>【处理方向】须由主治医师决定</strong></p>
+<ul><li>病因优先：若存在利尿剂，由医生评估是否调整剂量或改用保钾利尿剂。</li><li>由医生评估是否改为口服钾剂维持，而非单次纠正；剂量与疗程由医生定。</li><li>复查间隔由医生定，通常在调整后 1–2 周复查电解质。</li><li>出现明显肌无力、心悸或心律不齐时立即就医。</li><li>不自行购钾或加量。</li></ul>
+<hr>
+<h2>2. 白蛋白第三次下降（Albumin 30.9，参考 40–55）</h2>
+<p><strong>【事实】</strong> 白蛋白 34.2 → 31.8 → 30.9；总蛋白 60.8（参考 65–85）、白球比 1.03（参考 1.20–2.40）、球蛋白 29.9；总胆固醇 2.44 偏低；血钠 142.0 正常。</p>
+<p><strong>【分析推断】可能原因</strong></p>
+<ol><li>肝合成功能下降：白蛋白、总蛋白、胆固醇同向偏低，支持肝细胞合成储备下降。</li><li>营养摄入不足：蛋白质与热量摄入不足；需营养评估确认，不能仅凭推断。</li><li>炎症消耗：超敏C反应蛋白 11.61 升高时，白蛋白作为负性急性期反应蛋白会下降，并伴负氮平衡。此条与第 4 项直接相关。</li><li>蛋白丢失：尿蛋白丢失需尿蛋白定量确认；蛋白丢失性肠病罕见。</li><li>稀释因素：血钠正常，不支持明显水钠潴留所致的稀释。</li><li>球蛋白在参考范围内，白球比下降主要由白蛋白下降驱动。</li></ol>
+<p><strong>【需核实】</strong> 24 小时尿蛋白定量（24-h Urine Protein）或尿白蛋白/肌酐比（UACR）；前白蛋白（Prealbumin，半衰期约 2 天，反映近期营养）；近期体重与进食量；便潜血（Fecal Occult Blood）；有无腹水或水肿。</p>
+<p><strong>【处理方向】须由主治医师决定</strong></p>
+<ul><li>营养：蛋白质目标量由医生或营养科按体重、肝功能与肾功能个体化确定；慢性肝病常用参考为每日 1.0–1.5 g/kg，以医嘱为准。夜间加餐有助于减少夜间分解代谢。</li><li>不建议自行要求输注人血白蛋白；是否输注由医生按指征判断。</li><li>与激素减量的关系：白蛋白偏低时药物蛋白结合率与分布容积改变，减量决策应更谨慎。这项数据必须交给医生，作为减量前的参考。</li><li>复查间隔由医生定，营养干预后常在 4–8 周复查白蛋白与前白蛋白。</li></ul>
+<hr>
+<h2>3. 胆汁酸反弹（Total Bile Acids 22.7，参考 0–12）</h2>
+<p><strong>【事实】</strong> 25.9 → 14.6 → 22.7。同批直接胆红素 6.5 正常、总胆红素 13.4 正常；GGT 9（低于下限 10）、ALP 32（低于下限 45）。</p>
+<p><strong>【分析推断】可能原因</strong></p>
+<ol><li>采血条件：总胆汁酸受进食影响，餐后可明显升高。需先确认本次是否空腹采血。这是最先应排除的技术因素。</li><li>熊去氧胆酸（UDCA）依从性与剂量：是否漏服；剂量是否按体重达到原发性胆汁性胆管炎的一线推荐范围（常用参考为每日 13–15 mg/kg）。体重与实际服用量需核实。</li><li>胆汁淤积本身的波动：PBC 或 AIH-PBC 重叠时，胆汁酸可在短期内波动。</li><li>肝细胞功能下降：白蛋白与胆固醇偏低时，胆汁酸合成与转运能力可能受影响。</li><li>ALP 与 GGT 同时低于下限、而胆汁酸升高，这一组合不典型。ALP 偏低可见于营养不良、低锌、甲状腺功能减退及部分药物；GGT 偏低临床意义有限。此项需医生判读。</li></ol>
+<p><strong>【需核实】</strong> 本次是否空腹；UDCA 每日剂量、是否漏服或自行停药；当前体重；完整用药清单（含新增止痛药）；血锌（Serum Zinc）；甲状腺功能（Thyroid Function，既往有 2026-09-29 报告）。</p>
+<p><strong>【处理方向】须由主治医师决定</strong></p>
+<ul><li>先确认空腹采血与用药依从性，再讨论是否调整 UDCA 剂量。</li><li>剂量调整由医生决定；不自行加量或停药。</li><li>复查：常在 2–4 周内复查肝功能与总胆汁酸（空腹），间隔由医生定。</li><li>持续监测 ALP、GGT 与 AMA-M2 滴度趋势；补做肝脏硬度测定（FibroScan, Liver Stiffness Measurement）与血小板。</li></ul>
+<hr>
+<h2>4. 超敏C反应蛋白首次升高（hs-CRP 11.61，参考 0.00–3.00）</h2>
+<p><strong>【事实】</strong> 首次记录即约为上限的 4 倍。同批 ALT 7、AST 21 不高；2026-11-15 采样的 IgG 14.23 正常；本批申请科室与既往消化线不同（科室名按公开口径隐去），就诊原因待核实。</p>
+<p><strong>【分析推断】判断</strong> 转氨酶不高且 IgG 正常，不支持把 CRP 升高解释为自身免疫性肝炎活动。炎症来源更可能在肝外。</p>
+<p><strong>【分析推断】可能原因</strong></p>
+<ol><li>感染：呼吸道、泌尿道、牙周、皮肤软组织等；老年感染可无发热。</li><li>疼痛相关疾病：本次就诊原因若为疼痛类疾病（骨关节、神经痛、痛风、软组织损伤等），可伴组织损伤与 CRP 升高。</li><li>药物因素：若本次开具了非甾体抗炎药（NSAIDs），与糖皮质激素合用会显著增加消化道黏膜损伤与出血风险。这同时是第 5 项贫血的潜在原因。</li><li>慢性炎症性疾病：风湿免疫疾病（2017 年已有免疫异常背景）、血管炎。</li><li>肿瘤。</li><li>激素因素：糖皮质激素通常使 CRP 下降。若在服激素而 CRP 仍为 11.61，提示炎症刺激较强。该推断取决于激素实际剂量，而规格尚未确认。</li><li>单次数值不能作为结论，需复查确认。</li></ol>
+<p><strong>【需核实】</strong> 12 月初就诊原因与症状（发热、疼痛部位、咳嗽、尿路症状、腹泻）；本次新增用药，尤其抗生素与止痛药；是否复查 hs-CRP。</p>
+<p><strong>【处理方向】须由主治医师决定</strong></p>
+<ul><li>复查 hs-CRP，确认是否持续升高。</li><li>由医生按症状加查：降钙素原（Procalcitonin, PCT）、血沉（Erythrocyte Sedimentation Rate, ESR）、尿常规、胸部影像、铁蛋白（Ferritin）。</li><li>若有胸痛或气促，由医生评估心脏与肺部原因。</li><li>不自行使用抗生素或止痛药。</li><li>炎症原因未明前，激素剂量调整应更谨慎，交由医生判断。</li></ul>
+<hr>
+<h2>5. 红细胞降低（RBC 3.04，参考 4.30–5.80）</h2>
+<p><strong>【事实】</strong> 2026-12-08 血常规第 1 页：红细胞 3.04、白细胞 5.08 正常、单核细胞比率 12.6%（参考 3–10）。血红蛋白（HGB）、血小板（PLT）、平均红细胞体积（MCV）位于未捕获页。</p>
+<p><strong>【分析推断】可能原因</strong></p>
+<ol><li>缺铁性贫血：慢性失血最常见，来源包括消化道（溃疡、息肉、肿瘤、痔疮）与药物性胃黏膜损伤。长期糖皮质激素可致胃黏膜损伤；合并 NSAIDs 时风险更高。</li><li>慢性病贫血：hs-CRP 11.61 提示炎症状态，炎症可使铁利用受限并抑制红细胞生成。</li><li>肝硬化与门脉高压：脾功能亢进可致红细胞与血小板同时下降。血小板是门脉高压的关键指标，目前仍缺。</li><li>维生素 B12 与叶酸缺乏：老年人吸收下降与营养不良。</li><li>溶血：本次总胆红素 13.4、间接胆红素 6.9 均在参考范围内，不支持明显溶血；仍需网织红细胞与 LDH 确认。</li><li>骨髓抑制：硫唑嘌呤未使用，不支持药物性骨髓抑制。</li><li>单核细胞比率升高：可见于慢性感染、炎症、自身免疫病与肿瘤，属非特异性。</li></ol>
+<p><strong>【需核实】</strong> 补齐血常规完整页（HGB、MCV、MCH、PLT、网织红细胞 Reticulocytes）；铁四项与铁蛋白；维生素 B12 与叶酸；便潜血；LDH；本次新增用药，尤其止痛药。</p>
+<p><strong>【处理方向】须由主治医师决定</strong></p>
+<ul><li>先补齐血常规完整页，确定是否达到贫血诊断标准及其性质，再决定治疗。</li><li>由医生决定是否补铁或补充维生素 B12 与叶酸；不自行服用铁剂。</li><li>血小板必须补齐，用于门脉高压与肝硬化评估。</li><li>若正在服用非甾体抗炎药，须立即告知医生，由医生评估是否停用或替换。</li></ul>
+<hr>
+<h2>6. 一个共同原因假设（分析推断）</h2>
+<p>这 5 项中，超敏C反应蛋白升高、红细胞降低、白蛋白下降三项可能被同一个原因解释。目前有两个候选方向：</p>
+<ul><li><strong>方向 A：肝外慢性感染或慢性炎症。</strong> 可解释 CRP 升高、白蛋白下降、单核细胞比率升高，并可导致慢性病贫血。</li><li><strong>方向 B：消化道慢性失血或黏膜损伤，尤其在新增止痛药的情况下。</strong> 可解释贫血与蛋白丢失，黏膜炎症也可使 CRP 升高。</li></ul>
+<p>两个方向可以并存，并都指向同一件事：必须问明 12 月初的就诊原因与新增用药。低钾与胆汁酸反弹更可能与药物、摄入和采血条件有关，属于独立问题。</p>
+<h2>7. 附带一条：血钙的校正（分析推断）</h2>
+<p>2026-12-08 血钙 2.05 偏低，同时白蛋白 30.9。按 Payne 公式校正后约为 2.23 mmol/L，落在参考范围内，提示低钙部分由低白蛋白造成。该公式为近似，需医生判读。长期激素使用者可由医生评估是否查 25-羟维生素D（25-OH Vitamin D）、骨密度（Bone Mineral Density）与甲状旁腺激素（PTH）。</p>
+<h2>8. 优先级排序 Priority</h2>
+<table class="md-table"><thead><tr><th>序</th><th>动作</th><th>为什么排在前面</th></tr></thead><tbody><tr><td>1</td><td>问明 12 月初就诊原因与新增用药</td><td>同时影响第 1、4、5 项的判断</td></tr><tr><td>2</td><td>补齐血常规完整页</td><td>唯一能确定贫血性质与血小板水平的资料</td></tr><tr><td>3</td><td>确认激素每日 1 片的毫克规格</td><td>影响低钾的药物因素判断、CRP 推断与后续减量计划</td></tr><tr><td>4</td><td>确认 UDCA 实际剂量、体重与本次是否空腹采血</td><td>决定胆汁酸反弹如何解读</td></tr><tr><td>5</td><td>查尿蛋白定量与前白蛋白</td><td>确定白蛋白下降属于合成、摄入还是丢失</td></tr></tbody></table>
+<p>各项检查是否做、何时做，由主治医师决定。</p>
+<h2>9. 本批数据来源与口径 Data Provenance</h2>
+<ul><li>报告日期 2026-12-08；报告时间 07:49（血常规）、08:41（电解质、肾功能、肝功能、血脂）、08:56（超敏C反应蛋白）。</li><li>采样日期推断为 2026-12-07，待核实。</li><li>数值已录入 <code>data/c001-core.json</code>、<code>data/c001-m1.json</code>、<code>data/c001-m2.json</code>，并由 <code>build.ps1</code> 合并为 <code>data/c001.js</code>。</li><li>公开版按 B 口径：保留精确检查日期与年龄，剔除姓名、医生姓名、医院与科室名、标本号。</li><li>血常规第 2 页（血红蛋白、血小板、平均红细胞体积）未捕获，相关结论标注为待核实。</li></ul>
+<h2>10. 免责声明 Disclaimer</h2>
+<p>本报告为 AI 辅助生成的解读草稿，供与主治医师核对使用，不构成诊疗结论。所有检查、用药与随访计划由主治医师决定。不自行购药、加量或停用激素。</p>
+</div>
+
+<footer>普罗米修斯集团 · 长期健康案例跟踪中心 · 批次详解报告<br>
+内容为 AI 辅助生成的解读草稿，不构成医疗建议；所有诊疗决策由主治医师负责。</footer>
+</body>
+</html>
