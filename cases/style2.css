@@ -132,3 +132,16 @@
 .delta.ok{color:#34d399;background:rgba(52,211,153,.14)}
 .delta.warn{color:#fbbf24;background:rgba(251,191,36,.14)}
 .delta.flat{color:#a99cc4;background:rgba(255,255,255,.07)}
+
+/* ---------- 顶部批次详解报告入口（置于案例页最前） ---------- */
+.batch-links{background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(168,85,247,.08));
+  border:1px solid rgba(56,189,248,.42);border-radius:14px;padding:16px 20px;margin:0 0 20px}
+.batch-links .bl-t{font-weight:800;color:#7dd3fc;font-size:1.02em;letter-spacing:.5px;margin-bottom:5px}
+.batch-links .bl-n{font-size:.86em;line-height:1.7;color:#cfe6f5;margin-bottom:10px}
+.batch-links .bl-a{display:block;text-decoration:none;padding:10px 14px;margin-top:8px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px}
+.batch-links .bl-a:hover{border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.08)}
+.batch-links .bl-name{display:block;font-weight:700;color:#c084fc;font-size:.95em;word-break:break-all}
+.batch-links .bl-note{display:block;font-size:.83em;line-height:1.6;color:#a99cc4;margin-top:3px}
+@media(max-width:768px){.batch-links{padding:14px 15px}.batch-links .bl-a{padding:9px 11px}
+  .batch-links .bl-name{font-size:.92em}.batch-links .bl-note{font-size:.8em}}

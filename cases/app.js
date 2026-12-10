@@ -371,6 +371,23 @@
     return h;
   }
 
+  function batchLinksBlock(c) {
+    var list = (c.docs || []).filter(function (d) {
+      return d && d.file && d.file.indexOf('analysis/') === 0;
+    });
+    if (!list.length) return '';
+    var h = '<div class="batch-links">' +
+      '<div class="bl-t">批次详解报告 Batch Detail Reports</div>' +
+      '<div class="bl-n">每来一批新的化验结果，就在这里挂一份详解报告：逐项写清数值与来源、可能原因、待核实项，以及须由主治医师决定的处理方向。</div>';
+    list.forEach(function (d) {
+      h += '<a class="bl-a" href="' + esc(d.file) + '">' +
+        '<span class="bl-name">' + esc(d.name) + '</span>' +
+        (d.note ? '<span class="bl-note">' + esc(d.note) + '</span>' : '') +
+        '</a>';
+    });
+    return h + '</div>';
+  }
+
   function docsBlock(c) {
     if (!c.docs || !c.docs.length) return '';
     var h = '<h2 class="sec">配套文档 Documents</h2><div class="card">';
@@ -421,7 +438,7 @@
     var c = D[cur];
     var v = document.getElementById('view');
     if (!c) { v.innerHTML = '<div class="card">暂无数据</div>'; return; }
-    v.innerHTML = head(c) + planBlock(c) + plainBlock(c) + profileBlock(c) + adrBlock(c) + findingsBlock(c) + gapsBlock(c) + metricsBlock(c) + compareBlock(c) + trendsBlock(c) + pathwayBlock(c) +
+    v.innerHTML = head(c) + batchLinksBlock(c) + planBlock(c) + plainBlock(c) + profileBlock(c) + adrBlock(c) + findingsBlock(c) + gapsBlock(c) + metricsBlock(c) + compareBlock(c) + trendsBlock(c) + pathwayBlock(c) +
       pendingBlock(c) + nextBlock(c) + docsBlock(c) + reportsBlock(c);
     renderTabs();
     window.scrollTo({ top: 0, behavior: 'smooth' });
